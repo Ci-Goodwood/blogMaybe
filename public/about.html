@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 · DMC</title>
+    <meta name="description" content="关于这个博客：它是谁写的、为什么写、技术栈是什么。">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>自述</span>
+            <span><i></i>声明</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="about-hero" data-reveal>
+                <div>
+                    <span class="boot__readout-label" style="color:var(--yellow);letter-spacing:4px">About / 关于本站</span>
+                    <h1>一个人写，<br>一个人<em>维护</em>。</h1>
+                    <p>这里不是平台，没有投稿、没有审核、没有注册。文章只有一个人写，留言谁都能留。剩下的时间用来把页面做得顺眼一点。</p>
+                </div>
+                <img class="about-hero__avatar" src="/img/avatar.gif" alt="站长头像">
+            </section>
+
+            <div class="about-grid">
+                <section class="about-card" data-reveal>
+                    <h2>这个东西是什么</h2>
+                    <ul class="about-list">
+                        <li>一个用 <code>Node.js + Express</code> 跑起来的个人博客</li>
+                        <li>文章、归档、代码块、图片，都是给「记录」服务的</li>
+                        <li>游客可以看完所有文章，也可以在留言板说话</li>
+                        <li>站长只有一个，发文章只有这个人能做到</li>
+                    </ul>
+                </section>
+
+                <section class="about-card" data-reveal>
+                    <h2>技术栈</h2>
+                    <ul class="about-list">
+                        <li>后端：Node.js + Express 5，数据落在 JSON 文件里</li>
+                        <li>登录：<code>scrypt</code> 口令哈希 + 会话 Cookie</li>
+                        <li>前端：原生 HTML / CSS / JavaScript，无框架</li>
+                        <li>代码高亮：highlight.js（本地托管，不走 CDN）</li>
+                        <li>设计：包豪斯几何 · 纸色背景 · 单色硬阴影</li>
+                    </ul>
+                </section>
+
+                <section class="about-card" data-reveal>
+                    <h2>写文章时的规矩</h2>
+                    <ul class="about-list">
+                        <li>正文支持 HTML，也可以用工具栏插入板块</li>
+                        <li>代码块：选语言，插入后自动高亮、可一键复制</li>
+                        <li>图片：粘贴 / 拖拽 / 点按钮上传，自动进正文</li>
+                        <li>摘要、分类必填，草稿存在浏览器里</li>
+                    </ul>
+                </section>
+
+                <section class="about-card" data-reveal>
+                    <h2>留言的规矩</h2>
+                    <ul class="about-list">
+                        <li>不用登录，昵称留空就是「匿名」</li>
+                        <li>纯文本，500 字以内，同 IP 十分钟三条</li>
+                        <li>留言和文章一样公开，站长可以删</li>
+                        <li>想私聊的话，留言板不是地方</li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="about-footer-note" data-reveal>
+                <strong>站点声明：</strong>本站内容仅代表个人观点。头像、横幅与背景图属于个人素材，请勿随意转载；
+                文章除特别注明外均为原创，转载请注明出处与链接。这个站没有广告、没有追踪脚本、没有第三方统计。
+                <br><br>
+                联系方式：在 <a href="/guestbook.html">留言板</a> 留言即可，站长会看到。
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/login.html">管理员入口</a>
+            </span>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="回到顶部">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M12 20V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+</body>
+
+</html>

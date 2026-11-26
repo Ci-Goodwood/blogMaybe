@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · DMC</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="notfound">
+                <div class="notfound__code">404</div>
+                <h1>这页纸是空的</h1>
+                <p>你要找的东西不在这里。可能是链接过期，也可能是它从来没存在过。</p>
+                <a class="btn btn--primary" href="/index.html">回到首页</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/login.html">管理员入口</a>
+            </span>
+        </div>
+    </footer>
+
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+</body>
+
+</html>

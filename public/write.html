@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写文章 · DMC</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>编辑器</span>
+            <span><i></i>预览</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-head">
+                <h2 id="editorTitle">写文章</h2>
+                <span class="meta-count" id="editorMode">新建</span>
+            </div>
+
+            <form id="editorForm" autocomplete="off">
+                <div class="editor-meta">
+                    <div class="field">
+                        <label for="postTitle">标题 <span class="req">*</span></label>
+                        <input class="input" id="postTitle" maxlength="100" placeholder="文章标题，2-100 字" required>
+                    </div>
+                    <div class="field">
+                        <label for="postCategory">分类 <span class="req">*</span></label>
+                        <select class="select" id="postCategory">
+                            <option value="">选择分类</option>
+                            <option value="随笔">随笔</option>
+                            <option value="技术分享">技术分享</option>
+                            <option value="系统设计">系统设计</option>
+                            <option value="设计">设计</option>
+                            <option value="图形学">图形学</option>
+                            <option value="工程化">工程化</option>
+                            <option value="CSS">CSS</option>
+                            <option value="人文">人文</option>
+                            <option value="书摘">书摘</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="postSummary">摘要 <span class="req">*</span></label>
+                    <textarea class="textarea" id="postSummary" rows="2" maxlength="300"
+                        placeholder="10-300 字，列表里显示这段" required></textarea>
+                    <span class="field-hint" id="summaryCount">0 / 300</span>
+                </div>
+
+                <div class="editor-layout">
+                    <div class="editor-pane">
+                        <div class="pane-head">
+                            <span>正文 / HTML</span>
+                            <span class="state" id="draftState">—</span>
+                        </div>
+                        <div class="editor-toolbar" role="toolbar" aria-label="正文工具栏">
+                            <button class="tool-btn" type="button" data-insert="h2" title="二级标题">H2</button>
+                            <button class="tool-btn" type="button" data-insert="h3" title="三级标题">H3</button>
+                            <button class="tool-btn" type="button" data-insert="p" title="段落">¶ 段落</button>
+                            <span class="tool-sep"></span>
+                            <button class="tool-btn" type="button" data-insert="strong" title="加粗"><b>B</b></button>
+                            <button class="tool-btn" type="button" data-insert="em" title="斜体"><i>I</i></button>
+                            <button class="tool-btn" type="button" data-insert="inlinecode" title="行内代码">‹/›</button>
+                            <button class="tool-btn" type="button" data-insert="link" title="链接">链接</button>
+                            <button class="tool-btn" type="button" data-insert="hr" title="分隔线">—</button>
+                            <span class="tool-sep"></span>
+                            <button class="tool-btn" type="button" data-insert="ul" title="无序列表">列表</button>
+                            <button class="tool-btn" type="button" data-insert="ol" title="有序列表">1. 列表</button>
+                            <button class="tool-btn" type="button" data-insert="quote" title="引用">引用</button>
+                            <button class="tool-btn" type="button" data-insert="table" title="表格">表格</button>
+                            <span class="tool-sep"></span>
+                            <select class="select" id="codeLang" aria-label="代码语言"
+                                style="width:auto;padding:4px 8px;font-size:11px;border-width:1px">
+                                <option value="javascript">JavaScript</option>
+                                <option value="typescript">TypeScript</option>
+                                <option value="python">Python</option>
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="bash">Shell</option>
+                                <option value="json">JSON</option>
+                                <option value="sql">SQL</option>
+                                <option value="plaintext">纯文本</option>
+                            </select>
+                            <button class="tool-btn" type="button" data-insert="code" title="代码块">⌘ 代码块</button>
+                            <button class="tool-btn" type="button" data-insert="image" title="插入图片">▣ 图片</button>
+                        </div>
+                        <textarea class="editor-area" id="postContent" spellcheck="false"
+                            placeholder="在这里写正文。&#10;&#10;可以直接粘贴 HTML，也可以用上面的工具栏插入标题、代码块、图片等板块。&#10;图片支持粘贴 / 拖拽到此处自动上传。"></textarea>
+                        <div class="editor-foot">
+                            <span class="editor-foot__info" id="contentInfo">0 字 · 0 行</span>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                <button class="btn btn--ghost btn--sm" type="button" id="clearDraft">清空草稿</button>
+                                <button class="btn btn--primary btn--sm" type="submit" id="publishBtn">
+                                    <span class="btn__label">发布文章</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-pane">
+                        <div class="pane-head"><span>预览 / Preview</span><span class="state" id="previewState">实时</span></div>
+                        <div class="preview-body prose" id="previewBody"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/user.html">用户中心</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="upload-tip" id="uploadTip">上传中…</div>
+
+    <script src="/vendor/highlight.min.js"></script>
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+    <script src="/js/write.js"></script>
+</body>
+
+</html>

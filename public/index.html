@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMC · 我的博客</title>
+    <meta name="description" content="DMC 的个人博客：读书、代码与随手记录。">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <!-- 启动遮罩：参考 wodniack.dev 的全屏 intro（描边字标 + 数字计数 + 面板擦除） -->
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>式样</span>
+            <span><i></i>版面</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero" data-reveal>
+                <img class="hero__media" src="/img/banner.jpg" alt="站点横幅">
+                <div class="hero__veil"></div>
+                <div class="hero__copy">
+                    <span class="hero__kicker">DMC / Personal Blog</span>
+                    <h1 class="hero__title">让翻腾的<em>风雷</em>，<br>为我吹一遍.</h1>
+                    <p class="hero__sub">出不入兮往不反，平原忽兮路超远。</p>
+                    <div class="hero__meta">
+                        <span>随笔</span><span>代码</span><span>书摘</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="profile-strip" data-reveal>
+                <img class="profile-strip__avatar" src="/img/avatar.gif" alt="头像">
+                <div class="profile-strip__text">
+                    <h2>DMC</h2>
+                    <p>写点读过的东西、写过的代码，以及还没想明白的问题。</p>
+                </div>
+                <div class="profile-strip__stats">
+                    <div><b id="statPosts">--</b><small>文章</small></div>
+                    <div><b id="statCats">--</b><small>分类</small></div>
+                    <div><b id="statCmts">--</b><small>留言</small></div>
+                </div>
+            </section>
+
+            <section class="toolbar" data-reveal>
+                <form class="searchbar" id="searchForm" role="search">
+                    <input class="searchbar__input" id="searchInput" type="search" placeholder="搜索标题、摘要或分类…"
+                        aria-label="搜索文章" autocomplete="off">
+                    <svg class="searchbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                        <path d="M15.5 15.5 21 21"></path>
+                    </svg>
+                </form>
+                <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="按分类筛选">
+                    <button class="chip is-on" type="button" data-cat="">全部</button>
+                </div>
+            </section>
+
+            <section aria-labelledby="postHeading">
+                <div class="section-head">
+                    <h2 id="postHeading">最新文章</h2>
+                    <span class="meta-count" id="listCount">—</span>
+                </div>
+                <div class="post-list" id="postList" aria-live="polite">
+                    <div class="skeleton-card">
+                        <div class="skeleton s-date"></div>
+                        <div>
+                            <div class="skeleton s-line w-70"></div>
+                            <div class="skeleton s-line w-90"></div>
+                            <div class="skeleton s-line w-40"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton s-date"></div>
+                        <div>
+                            <div class="skeleton s-line w-70"></div>
+                            <div class="skeleton s-line w-90"></div>
+                            <div class="skeleton s-line w-40"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton s-date"></div>
+                        <div>
+                            <div class="skeleton s-line w-70"></div>
+                            <div class="skeleton s-line w-90"></div>
+                            <div class="skeleton s-line w-40"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/login.html">管理员入口</a>
+            </span>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="回到顶部">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M12 20V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

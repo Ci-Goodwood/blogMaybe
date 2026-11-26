@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 运行时产物
+logs/
+sessions/
+*.log
+*.bak
+*.tar.gz
+
+# 含明文密码和密钥的部署文档，不提交
+部署交接-*.md
+.env
+.env.*
+
+# 系统文件
+.DS_Store
+Thumbs.db

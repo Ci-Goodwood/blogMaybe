@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板 · DMC</title>
+    <meta name="description" content="DMC 博客留言板：不用登录，随便说点什么。">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>留言</span>
+            <span><i></i>版面</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="guestbook-hero" data-reveal>
+                <h1>留言板</h1>
+                <p>不用注册，不用登录。想说什么就写什么，纯文本，最多 500 字。</p>
+                <div class="counter"><b id="totalComments">--</b><span>条留言</span></div>
+            </section>
+
+            <div class="guestbook-layout">
+                <section class="user-panel" data-reveal>
+                    <div class="user-panel__head">
+                        <h2>最近留言</h2>
+                        <span class="meta-count" id="commentState">—</span>
+                    </div>
+                    <div class="user-panel__body">
+                        <div class="comment-list" id="commentList" aria-live="polite">
+                            <div class="skeleton" style="height:52px;margin-bottom:12px"></div>
+                            <div class="skeleton" style="height:52px;margin-bottom:12px"></div>
+                            <div class="skeleton" style="height:52px"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="user-panel" data-reveal>
+                    <div class="user-panel__head">
+                        <h2>写留言</h2>
+                    </div>
+                    <div class="user-panel__body">
+                        <form id="commentForm" novalidate>
+                            <div class="field">
+                                <label for="commentName">昵称</label>
+                                <input class="input" id="commentName" maxlength="20" placeholder="匿名"
+                                    autocomplete="nickname">
+                            </div>
+                            <div class="field">
+                                <label for="commentContent">内容 <span class="req">*</span></label>
+                                <textarea class="textarea" id="commentContent" maxlength="500" rows="5"
+                                    placeholder="写点什么…最多 500 字" required></textarea>
+                                <span class="field-error">写点内容再发。</span>
+                            </div>
+                            <input type="text" name="website" tabindex="-1" autocomplete="off"
+                                style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                            <div class="comments__form-foot" style="padding:0">
+                                <span class="comments__hint">同 IP 10 分钟最多 3 条</span>
+                                <button class="btn btn--primary btn--sm" type="submit" id="commentSubmit">
+                                    <span class="btn__label">发表留言</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/login.html">管理员入口</a>
+            </span>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="回到顶部">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M12 20V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+    <script src="/js/guestbook.js"></script>
+</body>
+
+</html>

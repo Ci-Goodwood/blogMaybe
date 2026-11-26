@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · DMC</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>身份</span>
+            <span><i></i>会话</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <main class="login-page">
+        <div class="login-card" data-reveal>
+            <div class="login-visual">
+                <img class="login-visual__bg" src="/img/loginBackground.jpg" alt="">
+                <div class="login-visual__inner">
+                    <div>
+                        <span class="boot__readout-label" style="color:var(--yellow)">DMC / Personal Log</span>
+                        <h1>欢迎<em>光临</em></h1>
+                    </div>
+                    <p>登录是站长专用的。访客不需要账号，直接看文章、在留言板说话就行。</p>
+                </div>
+                <div class="login-visual__badges">
+                    <span>Read</span><span>Write</span><span>Leave a note</span>
+                </div>
+            </div>
+
+            <form class="login-form" id="loginForm" autocomplete="on">
+                <h2>管理员登录</h2>
+                <div class="field">
+                    <label for="username">用户名</label>
+                    <input class="input" id="username" name="username" autocomplete="username" placeholder="DMC"
+                        required>
+                </div>
+                <div class="field">
+                    <label for="password">密码</label>
+                    <input class="input" id="password" name="password" type="password"
+                        autocomplete="current-password" placeholder="••••••••" required>
+                </div>
+                <button class="btn btn--primary" type="submit" id="loginBtn">
+                    <span class="btn__label">进入后台</span>
+                </button>
+                <div class="login-form__foot">
+                    <a href="/index.html">← 以访客身份浏览</a>
+                    <span>忘记密码？联系站长重置</span>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/global.js"></script>
+    <script>
+        (function () {
+            var form = document.getElementById('loginForm');
+            var btn = document.getElementById('loginBtn');
+            var params = new URLSearchParams(location.search);
+            var next = params.get('next') || '/index.html';
+            if (next.charAt(0) !== '/' || next.indexOf('//') === 0) next = '/index.html';
+
+            // 已登录直接走
+            DMC.me().then(function (me) {
+                if (me && me.loggedIn) window.location.replace(next);
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var username = document.getElementById('username').value.trim();
+                var password = document.getElementById('password').value;
+                if (!username || !password) {
+                    DMC.error('用户名和密码都要填');
+                    return;
+                }
+                btn.classList.add('is-loading');
+                btn.disabled = true;
+                DMC.api('/api/login', { method: 'POST', body: { username: username, password: password } })
+                    .then(function (res) {
+                        DMC.toast('登录成功，正在进入后台');
+                        setTimeout(function () { window.location.replace(next); }, 650);
+                    })
+                    .catch(function (err) {
+                        btn.classList.remove('is-loading');
+                        btn.disabled = false;
+                        DMC.error(err.status === 429 ? '尝试次数过多，过十分钟再来' : (err.message || '登录失败'));
+                        document.getElementById('password').select();
+                    });
+            });
+        })();
+    </script>
+</body>
+
+</html>

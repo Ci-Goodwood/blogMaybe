@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章 · DMC</title>
+    <meta name="description" content="DMC 的文章。">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <div class="page-progress" id="readProgress" aria-hidden="true"></div>
+
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>正文</span>
+            <span><i></i>目录</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="article-layout">
+                <div>
+                    <article class="article-shell">
+                        <!-- 骨架屏：文章加载中 -->
+                        <div id="articleSkeleton">
+                            <div class="skeleton" style="height:14px;width:80px;margin-bottom:18px"></div>
+                            <div class="skeleton" style="height:38px;width:72%;margin-bottom:14px"></div>
+                            <div class="skeleton" style="height:12px;width:46%;margin-bottom:26px"></div>
+                            <div class="skeleton" style="height:13px;width:100%;margin-bottom:10px"></div>
+                            <div class="skeleton" style="height:13px;width:94%;margin-bottom:10px"></div>
+                            <div class="skeleton" style="height:13px;width:88%;margin-bottom:10px"></div>
+                            <div class="skeleton" style="height:13px;width:60%"></div>
+                        </div>
+
+                        <div id="articleBody" hidden>
+                            <header class="article-head">
+                                <a class="article-head__back" href="/index.html">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.6">
+                                        <path d="M20 12H5M12 5l-7 7 7 7"></path>
+                                    </svg>
+                                    返回文章列表
+                                </a>
+                                <h1 class="article-title" id="postTitle"></h1>
+                                <div class="article-meta" id="postMeta"></div>
+                            </header>
+
+                            <div class="prose" id="postContent"></div>
+
+                            <footer class="article-foot">
+                                <div class="article-foot__tags" id="postTags"></div>
+                                <div class="article-foot__actions">
+                                    <button class="btn btn--ghost btn--sm" type="button" id="copyLink">复制链接</button>
+                                    <a class="btn btn--ghost btn--sm" href="/write.html" data-auth="admin" hidden
+                                        id="editPost">编辑本文</a>
+                                </div>
+                            </footer>
+                        </div>
+
+                        <div id="articleError" hidden>
+                            <div class="empty-state">
+                                <strong id="articleErrorTitle">文章不存在</strong>
+                                <span id="articleErrorText">它可能已被删除，或者链接不对。</span>
+                                <p style="margin-top:16px"><a class="btn btn--sm" href="/index.html">回到首页</a></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <nav class="post-nav" id="postNav" hidden></nav>
+
+                    <section class="comments" id="comments">
+                        <div class="comments__head">
+                            <h2>留言</h2>
+                            <span class="comments__count" id="commentCount">—</span>
+                        </div>
+
+                        <form class="comments__form" id="commentForm" novalidate>
+                            <div class="field">
+                                <label for="commentName">昵称</label>
+                                <input class="input" id="commentName" name="name" maxlength="20" placeholder="匿名"
+                                    autocomplete="nickname">
+                            </div>
+                            <div class="field field--full">
+                                <label for="commentContent">内容 <span class="req">*</span></label>
+                                <textarea class="textarea" id="commentContent" name="content" maxlength="500"
+                                    placeholder="说点什么…纯文本，最多 500 字" required></textarea>
+                                <span class="field-error">写点内容再发。</span>
+                            </div>
+                            <input type="text" name="website" tabindex="-1" autocomplete="off"
+                                style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                            <div class="comments__form-foot">
+                                <span class="comments__hint">免登录留言 · 纯文本 · 请友善发言</span>
+                                <button class="btn btn--primary btn--sm" type="submit" id="commentSubmit">
+                                    <span class="btn__label">发表留言</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="comment-list" id="commentList" aria-live="polite"></div>
+                    </section>
+                </div>
+
+                <aside id="tocAside" hidden>
+                    <nav class="toc" id="toc" aria-label="文章目录">
+                        <h2>目录 / Contents</h2>
+                        <ul id="tocList"></ul>
+                    </nav>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/login.html">管理员入口</a>
+            </span>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="回到顶部">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M12 20V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script src="/vendor/highlight.min.js"></script>
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+    <script src="/js/article.js"></script>
+</body>
+
+</html>

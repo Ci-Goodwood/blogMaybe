@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户中心 · DMC</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/chat.css?v=20261109">
+    <script>
+        try { if (sessionStorage.getItem('dmc-booted') !== '1') document.documentElement.classList.add('is-booting'); } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <div class="boot" aria-hidden="true">
+        <div class="boot__grid"></div>
+        <div class="boot__center">
+            <svg class="boot__logo" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+                <rect class="blk-blue" x="0" y="6" width="26" height="26" />
+                <rect class="blk-yellow" x="274" y="68" width="26" height="26" />
+                <path style="--len:420" d="M16 22v56h24a28 28 0 0 0 0-56H16z" />
+                <path style="--len:320" d="M86 78V22l24 34 24-34v56" />
+                <path style="--len:240" d="M206 30a30 30 0 1 0 0 36" />
+            </svg>
+        </div>
+        <div class="boot__readout">
+            <span class="boot__readout-label">Loading / 正在装载</span>
+            <div class="boot__count"><strong>00</strong><small>%</small></div>
+        </div>
+        <div class="boot__status">
+            <span><i></i>账号</span>
+            <span><i></i>文章</span>
+            <span><i></i>就绪</span>
+        </div>
+        <div class="boot__bar"><i></i></div>
+        <div class="boot__panels"><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/index.html" aria-label="回到首页">
+                <span class="brand__mark">DMC</span>
+                <span class="brand__text">
+                    <span class="brand__name">我的博客</span>
+                    <span class="brand__tag">Personal Log · 2026</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-label="切换导航" aria-expanded="false"><span></span></button>
+            <nav class="site-nav" aria-label="主导航">
+                <a href="/index.html">首页</a>
+                <a href="/guestbook.html">留言</a>
+                <a href="/about.html">关于</a>
+                <a href="/write.html" data-auth="admin" hidden>写文章</a>
+                <a href="/user.html" class="nav-account" data-auth="admin" hidden>用户中心</a>
+                <a href="/login.html" class="nav-account" data-auth="guest">登录</a>
+                <button class="nav-ai" type="button" data-chat-open aria-expanded="false" aria-controls="dmcChatPanel">AI 对话</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="section-head">
+                <h2>用户中心</h2>
+                <span class="meta-count" id="sessionInfo">—</span>
+            </div>
+
+            <div class="user-layout">
+                <aside class="profile-card" data-reveal>
+                    <div class="profile-card__cover"></div>
+                    <div class="profile-card__body">
+                        <div class="profile-card__avatar" id="profileAvatar">DM</div>
+                        <div class="profile-card__name" id="profileName">DMC</div>
+                        <div class="profile-card__role">Administrator · 站长</div>
+                        <div class="profile-card__stats">
+                            <div><b id="userPostCount">--</b><small>文章</small></div>
+                            <div><b id="userCommentCount">--</b><small>收到留言</small></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <div style="display:flex;flex-direction:column;gap:20px">
+                    <section class="user-panel" data-reveal>
+                        <div class="user-panel__head">
+                            <h2>我的文章</h2>
+                            <a class="btn btn--primary btn--sm" href="/write.html">写新文章</a>
+                        </div>
+                        <div class="user-panel__body" id="myPosts">
+                            <div class="skeleton" style="height:14px;width:60%;margin-bottom:12px"></div>
+                            <div class="skeleton" style="height:14px;width:76%;margin-bottom:12px"></div>
+                            <div class="skeleton" style="height:14px;width:48%"></div>
+                        </div>
+                    </section>
+
+                    <section class="user-panel" data-reveal>
+                        <div class="user-panel__head">
+                            <h2>账号设置</h2>
+                        </div>
+                        <div class="user-panel__body">
+                            <form id="passwordForm" class="settings-form">
+                                <div class="field">
+                                    <label for="oldPassword">原密码 <span class="req">*</span></label>
+                                    <input class="input" id="oldPassword" type="password" autocomplete="current-password"
+                                        placeholder="当前登录密码" required>
+                                </div>
+                                <div class="field">
+                                    <label for="newPassword">新密码 <span class="req">*</span></label>
+                                    <input class="input" id="newPassword" type="password" autocomplete="new-password"
+                                        placeholder="8–64 位" required>
+                                </div>
+                                <div class="field">
+                                    <label for="confirmPassword">确认新密码 <span class="req">*</span></label>
+                                    <input class="input" id="confirmPassword" type="password" autocomplete="new-password"
+                                        placeholder="再输一次" required>
+                                </div>
+                                <button class="btn btn--primary btn--sm" type="submit" id="passwordBtn">
+                                    <span class="btn__label">保存新密码</span>
+                                </button>
+                            </form>
+
+                            <div class="setting-row" style="margin-top:14px">
+                                <div class="setting-row__text">
+                                    <strong>退出登录</strong>
+                                    <span>清掉这台设备上的会话</span>
+                                </div>
+                                <button class="btn btn--danger btn--sm" type="button" id="logoutBtn">退出</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; 2026 DMC · 我的博客</span>
+            <span class="site-footer__meta">
+                <a href="/about.html">关于</a>
+                <a href="/guestbook.html">留言板</a>
+                <a href="/write.html">写文章</a>
+            </span>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="回到顶部">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M12 20V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script src="/js/global.js"></script>
+    <script src="/js/chat.js?v=20261109"></script>
+    <script src="/js/user.js"></script>
+</body>
+
+</html>

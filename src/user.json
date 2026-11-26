@@ -1,0 +1,7 @@
+{
+    "admin": {
+        "username": "DMC",
+        "salt": "51e944c1a7169a22ea4bc7c26c1fd825",
+        "hash": "e7ebcfe5d815f132be842272da574f702bcaa32c01271eadda19147f0b76d9befcb031bfb5de2d7ed44c81c8f172db9f77ec127921b6cfdb8e06cd5e25f45f15"
+    }
+}

@@ -355,6 +355,16 @@
             wrap.appendChild(bar);
             wrap.appendChild(pre);
         });
+
+        // 宽表格放进可横向滚动的容器，避免撑破文章卡片
+        var tables = qsa('table', rootEl || doc);
+        tables.forEach(function (table) {
+            if (table.closest('.table-wrap')) return;
+            var box = doc.createElement('div');
+            box.className = 'table-wrap';
+            table.parentNode.insertBefore(box, table);
+            box.appendChild(table);
+        });
     }
 
     function copyText(text) {
